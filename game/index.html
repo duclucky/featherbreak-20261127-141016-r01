@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#211827">
+    <meta name="description" content="A Thanksgiving escape through a cast-iron kitchen and a moonlit orchard.">
+    <title>Featherbreak: The Last Course</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23211827'/%3E%3Cpath d='M7 24c2-11 8-19 19-18-1 10-7 16-16 16l-3 5z' fill='%23ffc477'/%3E%3Cpath d='m7 26 14-15' stroke='%2389444c' stroke-width='2'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./screen.css">
+    <script type="module" src="./arcade.mjs"></script>
+  </head>
+  <body>
+    <main id="cabinet" class="cabinet" data-mode="title" aria-label="Featherbreak game">
+      <canvas id="field" width="1280" height="720" aria-label="Illustrated farm kitchen and orchard playfield"></canvas>
+      <header class="mast">
+        <div class="brand" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none"><path d="M6 27c2-10 8-20 21-22-1 11-8 20-17 19l-4 4Z" fill="currentColor"/><path d="m7 27 14-15M13 20l1-6m2 3 5 1" stroke="#3a2633" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span><b>FEATHERBREAK</b><small>A THANKSGIVING ESCAPE</small></span>
+        </div>
+        <div id="hud" class="hud" hidden aria-label="Run status">
+          <div class="meter health"><span>FEATHERS</span><b id="lives" aria-label="3 lives">◆ ◆ ◆</b></div>
+          <div class="meter seals"><span>GATE SEALS</span><b id="seal-count">0 / 3</b></div>
+          <div class="meter score"><span>SCORE</span><b id="score">0000</b></div>
+          <div class="meter time"><span>SUPPER IN</span><b id="time">1:15</b></div>
+        </div>
+        <nav class="switches" aria-label="Game settings">
+          <button id="pause" class="quiet" type="button" hidden>Pause</button>
+          <button id="mute" class="quiet" type="button" aria-pressed="false">Sound on</button>
+        </nav>
+      </header>
+
+      <section id="title" class="title" aria-labelledby="game-name">
+        <div class="eyebrow"><span></span> HARVEST NIGHT <span></span></div>
+        <h1 id="game-name">Featherbreak<span>The Last Course</span></h1>
+        <p>Thanksgiving dinner just ran out the door.</p>
+        <div class="mission"><strong>Steal three gate seals.</strong> Outrun the farmer, watch the ovens and knives, and bolt for the orchard gate.</div>
+        <button id="start" class="primary" type="button">Start escape</button>
+        <div class="instructions" aria-label="Keyboard and mouse controls">
+          <div><kbd>WASD</kbd> <kbd>↑↓←→</kbd><span>Move</span></div>
+          <div><kbd>SPACE</kbd><span>Scurry</span></div>
+          <div><kbd>CLICK</kbd><span>Go there</span></div>
+          <div><kbd>RIGHT CLICK</kbd><span>Scurry</span></div>
+        </div>
+      </section>
+
+      <footer id="field-footer" class="field-footer" hidden>
+        <div class="objective"><span class="pin" aria-hidden="true">◆</span><b id="objective">Find the three gate seals.</b></div>
+        <span id="signal" class="signal" aria-live="polite"></span>
+        <div id="dash-meter" class="dash-meter" title="Space or right-click">
+          <span>SCURRY</span><i aria-hidden="true"><em id="dash-fill"></em></i><b id="dash-status">READY</b>
+        </div>
+      </footer>
+      <div id="title-footer" class="title-footer" aria-hidden="true">
+        <span>NO TURKEYS WERE ROASTED IN THE MAKING OF THIS GAME.</span><span>An Orchard Escape</span>
+      </div>
+
+      <section id="result" class="veil" hidden aria-labelledby="result-title">
+        <div class="result-card">
+          <div id="result-kicker" class="eyebrow"><span></span> HARVEST NIGHT <span></span></div>
+          <h2 id="result-title">Paused</h2>
+          <p id="result-text"></p>
+          <div id="summary" class="summary" hidden>
+            <span>GATE SEALS <b id="end-seals"></b></span>
+            <span>SCORE <b id="end-score"></b></span>
+            <span>TIME LEFT <b id="end-time"></b></span>
+          </div>
+          <div class="result-actions">
+            <button id="resume" class="primary" type="button">Resume</button>
+            <button id="retry" class="primary" type="button">Run again</button>
+            <button id="menu" class="quiet" type="button">Title screen</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
